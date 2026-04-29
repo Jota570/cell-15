@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Mapa Mental: Mitosis y Meiosis (Horizontal expandido)</title>
+    <!-- Estilos de jsMind -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/jsmind@0.8.7/style/jsmind.css" />
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        #jsmind_container {
+            width: 100vw;
+            height: 100vh;
+            background-color: #f4f7f6;
+        }
+        /* Ocultar navegación por defecto */
+        #jsmind_nav {
+            display: none;
+        }
+        /* Nodos: sin limitación de ancho, con ajuste de línea y espacio para botones */
+        jmnode {
+            white-space: normal !important;
+            word-wrap: break-word !important;
+            overflow: visible !important;
+            height: auto !important;
+            min-width: 150px;          /* Ancho mínimo para no quedar demasiado pequeños */
+            max-width: none !important; /* Eliminar límite de ancho */
+            padding: 10px 15px !important;
+            line-height: 1.4 !important;
+            font-size: 14px;
+            display: inline-block;      /* Mejor comportamiento */
+            margin: 5px 0;
+        }
+        /* Asegurar que los triángulos de expansión no se oculten */
+        jmnode[node-type="attached"] {
+            position: relative;
+            padding-left: 25px !important; /* Espacio para el botón */
+        }
+        /* Estilo del botón expandir/colapsar (triángulo) */
+        jmnode .expander {
+            font-size: 14px;
+            margin-right: 8px;
+            display: inline-block;
+            cursor: pointer;
+        }
+        /* Ajuste para móvil */
+        @media (max-width: 768px) {
+            jmnode {
+                font-size: 13px;
+                padding: 8px 12px !important;
+                min-width: 120px;
+            }
+            jmnode[node-type="attached"] {
+                padding-left: 22px !important;
+            }
+        }
+        /* Mensaje inferior */
+        .custom-message {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            pointer-events: none;
+            z-index: 100;
+            font-family: monospace;
+        }
+        @media (max-width: 768px) {
+            .custom-message {
+                font-size: 9px;
+                bottom: 10px;
+                left: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="jsmind_container"></div>
+    <div class="custom-message">
+        Navegación: Arrastrar para mover | Toca nodos para expandir/colapsar
+    </div>
+
+    <!-- jsMind core library y plugin -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/jsmind@0.8.7/es6/jsmind.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/jsmind@0.8.7/plugins/jsmind.draggable-node.js"></script>
+
+    <script>
+        // ========== JSON COMPLETO (idéntico al anterior) ==========
+        var mindData = {
+            "meta": {
+                "name": "Mitosis y Meiosis - Temario de Bachillerato",
+                "author": "Estudiante",
+                "version": "1.0"
+            },
+            "format": "node_tree",
+            "data": {
+                "id": "root",
+                "topic": "Mitosis y Meiosis\nTemario Completo",
+                "expanded": true,
+                "children": [
+                    {
+                        "id": "diccionario",
+                        "topic": "Diccionario de Términos Clave",
+                        "expanded": false,
+                        "children": [
+                            { "id": "cromosoma", "topic": "Cromosoma\nEstructura con ADN (46 en humanos)" },
+                            { "id": "cromatida", "topic": "Cromátida hermana\nCopia idéntica de un cromosoma duplicado" },
+                            { "id": "homologos", "topic": "Cromosomas homólogos\nPar (padre/madre) con mismos genes" },
+                            { "id": "diploide", "topic": "Diploide (2n)\nDos juegos completos (46)" },
+                            { "id": "haploide", "topic": "Haploide (n)\nUn solo juego (23)" },
+                            { "id": "centromero", "topic": "Centrómero\nPunto de unión de las cromátidas" },
+                            { "id": "huso", "topic": "Huso acromático\nEstructura que separa los cromosomas" },
+                            { "id": "celula_somatica", "topic": "Célula somática\nCualquier célula no germinal" },
+                            { "id": "celula_germinal", "topic": "Célula germinal\nDa lugar a gametos" },
+                            { "id": "gameto", "topic": "Gameto\nÓvulo o espermatozoide" },
+                            { "id": "entrecruzamiento", "topic": "Entrecruzamiento\nIntercambio de ADN en Profase I (Meiosis)" },
+                            { "id": "no_disyuncion", "topic": "No disyunción\nError en separación cromosómica (Ej: Down)" }
+                        ]
+                    },
+                    {
+                        "id": "ciclo_celular",
+                        "topic": "Ciclo Celular e Interfase",
+                        "expanded": false,
+                        "children": [
+                            { "id": "interfase", "topic": "Interfase (90% del tiempo)\nLa célula se prepara para la división", "expanded": true,
+                                "children": [
+                                    { "id": "g1", "topic": "G1 (Growth 1)\nCrecimiento y síntesis de proteínas" },
+                                    { "id": "s", "topic": "S (Synthesis)\nDUPLICACIÓN DEL ADN (paso crítico)" },
+                                    { "id": "g2", "topic": "G2 (Growth 2)\nPreparación final para la mitosis" }
+                                ]
+                            },
+                            { "id": "fase_m", "topic": "Fase M\nDivisión del núcleo y citoplasma" }
+                        ]
+                    },
+                    {
+                        "id": "mitosis",
+                        "topic": "1. MITOSIS",
+                        "expanded": false,
+                        "children": [
+                            { "id": "m_concepto", "topic": "Concepto\n1 madre (2n) → 2 hijas (2n) IDÉNTICAS" },
+                            { "id": "m_finalidad", "topic": "Finalidad\n• Crecimiento\n• Reparación (cicatrización)\n• Reproducción asexual" },
+                            { "id": "m_localizacion", "topic": "¿Dónde ocurre?\nCélulas SOMÁTICAS (todas menos gametos)" },
+                            { "id": "m_fases", "topic": "Fases Detalladas", "expanded": true,
+                                "children": [
+                                    { "id": "profase", "topic": "Profase\n• Condensación cromosómica\n• Desaparece membrana nuclear\n• Formación del huso" },
+                                    { "id": "metafase", "topic": "Metafase\nAlineación de cromosomas en el ecuador" },
+                                    { "id": "anafase", "topic": "Anafase\nSEPARACIÓN DE CROMÁTIDAS HERMANAS" },
+                                    { "id": "telofase", "topic": "Telofase\n• Formación de 2 núcleos\n• Citocinesis (división del citoplasma)" }
+                                ]
+                            },
+                            { "id": "m_resultado", "topic": "Resultado\n2 células hijas DIPLOIDES (2n) y genéticamente idénticas" }
+                        ]
+                    },
+                    {
+                        "id": "meiosis",
+                        "topic": "2. MEIOSIS",
+                        "expanded": false,
+                        "children": [
+                            { "id": "me_concepto", "topic": "Concepto\n1 madre (2n) → 4 hijas (n) GENÉTICAMENTE DIFERENTES" },
+                            { "id": "me_finalidad", "topic": "Finalidad\n• Formar GAMETOS (óvulos/espermatozoides)\n• Generar VARIABILIDAD GENÉTICA" },
+                            { "id": "me_localizacion", "topic": "¿Dónde ocurre?\nCélulas GERMINALES (testículos y ovarios)" },
+                            { "id": "meiosis_i", "topic": "MEIOSIS I (División Reduccional)", "expanded": false,
+                                "children": [
+                                    { "id": "profase_i", "topic": "Profase I\n• Sinapsis (emparejamiento de homólogos)\n• ENTRECRUZAMIENTO (Crossing Over)\n• Formación de tétradas", "expanded": true,
+                                        "children": [
+                                            { "id": "subfases", "topic": "Subfases: Leptoteno, Zigoteno, Paquiteno, Diploteno, Diacinesis" }
+                                        ]
+                                    },
+                                    { "id": "metafase_i", "topic": "Metafase I\nAlineación de pares de HOMÓLOGOS en ecuador" },
+                                    { "id": "anafase_i", "topic": "Anafase I\nSEPARACIÓN DE CROMOSOMAS HOMÓLOGOS (reducción 2n→n)" },
+                                    { "id": "telofase_i", "topic": "Telofase I\nDos núcleos HAPLOIDES (n) pero con cromosomas duplicados" }
+                                ]
+                            },
+                            { "id": "meiosis_ii", "topic": "MEIOSIS II (División Ecuacional)", "expanded": false,
+                                "children": [
+                                    { "id": "profase_ii", "topic": "Profase II\nCondensación cromosómica" },
+                                    { "id": "metafase_ii", "topic": "Metafase II\nAlineación INDIVIDUAL de cromosomas" },
+                                    { "id": "anafase_ii", "topic": "Anafase II\nSEPARACIÓN DE CROMÁTIDAS HERMANAS" },
+                                    { "id": "telofase_ii", "topic": "Telofase II\nCuatro núcleos HAPLOIDES (n)" }
+                                ]
+                            },
+                            { "id": "me_resultado", "topic": "Resultado\n4 células hijas HAPLOIDES (n) y genéticamente diferentes" }
+                        ]
+                    },
+                    {
+                        "id": "diferencias_clave",
+                        "topic": "3. DIFERENCIAS CLAVE",
+                        "expanded": false,
+                        "children": [
+                            { "id": "dif_divisiones", "topic": "Nº de divisiones\nMitosis: 1\nMeiosis: 2" },
+                            { "id": "dif_celulas", "topic": "Células hijas\nMitosis: 2\nMeiosis: 4" },
+                            { "id": "dif_ploidia", "topic": "Ploidía\nMitosis: Diploide (2n)\nMeiosis: Haploide (n)" },
+                            { "id": "dif_variabilidad", "topic": "Variabilidad genética\nMitosis: NULA (clones)\nMeiosis: ALTA (crossing over)" },
+                            { "id": "dif_entrecruzamiento", "topic": "Entrecruzamiento\nMitosis: NO\nMeiosis: SÍ (Profase I)" },
+                            { "id": "dif_funcion", "topic": "Función\nMitosis: Crecimiento/Reparación\nMeiosis: Producción de gametos" },
+                            { "id": "dif_lugar", "topic": "Localización\nMitosis: Células somáticas\nMeiosis: Células germinales" }
+                        ]
+                    },
+                    {
+                        "id": "espermatogenesis",
+                        "topic": "Espermatogénesis vs Ovogénesis",
+                        "expanded": false,
+                        "children": [
+                            { "id": "esperma", "topic": "Espermatogénesis\n• 4 espermatozoides funcionales\n• Ocurre continuamente" },
+                            { "id": "ovogenesis", "topic": "Ovogénesis\n• 1 óvulo + 3 cuerpos polares\n• Inicia en vida fetal, continúa en pubertad" }
+                        ]
+                    },
+                    {
+                        "id": "errores",
+                        "topic": "Errores Comunes (Aneuploidías)",
+                        "expanded": false,
+                        "children": [
+                            { "id": "no_disyuncion_i", "topic": "No disyunción en Meiosis I\nTodos los gametos anormales" },
+                            { "id": "no_disyuncion_ii", "topic": "No disyunción en Meiosis II\n50% gametos normales / 50% anormales" },
+                            { "id": "sindromes", "topic": "Síndromes Asociados\n• Down (Trisomía 21)\n• Turner (XO)\n• Klinefelter (XXY)" }
+                        ]
+                    },
+                    {
+                        "id": "preguntas_examen",
+                        "topic": "Preguntas Típicas de Examen",
+                        "expanded": false,
+                        "children": [
+                            { "id": "p1", "topic": "¿En qué fase se replica el ADN?\nFase S" },
+                            { "id": "p2", "topic": "Diferencia Anafase Mitosis vs Anafase I Meiosis?\nMitosis: separa CROMÁTIDAS | Meiosis I: separa HOMÓLOGOS" },
+                            { "id": "p3", "topic": "Célula humana (2n=46) en mitosis → células hijas?\n2 células de 46 cromosomas (2n)" },
+                            { "id": "p4", "topic": "Célula humana en meiosis → gametos?\n4 células de 23 cromosomas (n)" },
+                            { "id": "p5", "topic": "¿Qué es el entrecruzamiento?\nIntercambio de ADN entre homólogos en Profase I" },
+                            { "id": "p6", "topic": "¿Ocurre mitosis en el ovario?\nSí, células germinales se dividen por mitosis antes de meiosis" },
+                            { "id": "p7", "topic": "La meiosis II se parece a...\nLa MITOSIS (separación de cromátidas)" },
+                            { "id": "p8", "topic": "Ejemplo de enfermedad por no disyunción\nDown (Trisomía 21)" }
+                        ]
+                    },
+                    {
+                        "id": "esquema_rapido",
+                        "topic": "Esquema Rápido para Memorizar",
+                        "expanded": false,
+                        "children": [
+                            { "id": "resumen_mitosis", "topic": "MITOSIS\n2n → 2n | Función: Crecer/Reparar" },
+                            { "id": "resumen_meiosis", "topic": "MEIOSIS\n2n → n | Función: Gametos + Variabilidad" }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // Configuración: aumentar el espacio entre nodos para mejor visualización
+        var options = {
+            container: 'jsmind_container',
+            theme: 'primary',
+            editable: false,
+            support_html: true,
+            view: {
+                line_width: 2,
+                line_color: '#2c3e50',
+                hide_triangle: false,
+                node_vertical_gap: 12,   // Separación vertical entre nodos
+                node_horizontal_gap: 30   // Separación horizontal entre ramas
+            }
+        };
+
+        // Inicializar y centrar
+        var jm = jsMind.show(options, mindData);
+        jm.fit();   // Ajusta zoom para que se vea completo
+
+        console.log('Mapa cargado - expansión horizontal activada');
+    </script>
+</body>
+</html>
